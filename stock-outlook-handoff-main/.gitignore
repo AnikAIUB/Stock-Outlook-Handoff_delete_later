@@ -1,0 +1,15 @@
+.demo-state/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Output/
+exports/
+*.xlsx
+*.xls*
+*.log

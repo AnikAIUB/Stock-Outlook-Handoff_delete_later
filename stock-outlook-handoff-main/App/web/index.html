@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stock Outlook Demo</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body><main>
+<header><div><small>OFFLINE DEMO</small><h1>Stock Outlook</h1><p id="stamp">Opening local data…</p></div><div class="header-actions"><label>Material view <select id="material-view"><option value="consumables">Consumables</option><option value="non-consumables">Non-consumable materials</option><option value="all">All materials</option></select></label><p id="status" role="status"></p></div></header>
+<section class="filters"><label>Find an item <input id="search" placeholder="SKU, name or category"></label><label>Category <select id="category"><option value="">All</option></select></label><label>Risk <select id="risk"><option value="">All</option><option>Shortage</option><option>Depleted</option><option>Below buffer</option><option>Insufficient history</option><option>Covered</option></select></label><label>Usage history <select id="history"><option>30</option><option>60</option><option>90</option><option selected>180</option><option>365</option></select><span class="filter-suffix">days</span></label><label>Outlook <select id="horizon"><option>30</option><option selected>60</option><option>90</option><option>120</option></select><span class="filter-suffix">days</span></label></section>
+<section id="detail" hidden></section>
+<section><div class="headline"><h2>Factory stock risk</h2><div class="tools"><button id="reset-sort">Reset sort</button><button id="export">Export Excel</button></div></div><p id="summary" aria-live="polite"></p><p>Usage frequency is the share of observed days with recorded consumption. PO and PR records show current status regardless of the usage period. Open PO Qty is the outstanding ordered quantity across all destinations. Open PR Qty totals requested quantity across open stages, which can overlap. Quantities use the item’s stock unit.</p><div class="scroll"><table class="stock-queue"><thead><tr id="queue-headers"></tr></thead><tbody id="queue"></tbody></table></div><div class="pager"><label>Rows per page <select id="page-size"><option>30</option><option>50</option><option>60</option><option>100</option><option>200</option><option>250</option><option>300</option></select></label><button id="previous">Previous</button><label>Page <input id="page-jump" type="number" min="1" value="1"></label><span id="page"></span><button id="page-go">Go</button><button id="next">Next</button></div></section>
+<aside class="status-legend" aria-labelledby="status-legend-title">
+  <h2 id="status-legend-title">Stock status legend</h2>
+  <ul>
+    <li><strong>Shortage</strong> — Free Factory stock is negative now or is projected to go negative within the selected outlook.</li>
+    <li><strong>Depleted</strong> — Free Factory stock is zero now or is projected to reach zero without going negative.</li>
+    <li><strong>Below buffer</strong> — Current free Factory stock is below the calculated buffer or the planner’s minimum.</li>
+    <li><strong>Insufficient history</strong> — Usage history or lead time is insufficient to calculate a buffer, and no planner minimum is set.</li>
+    <li><strong>Covered</strong> — No stock risk was flagged for the selected outlook.</li>
+  </ul>
+  <p><strong>Pending Issue</strong> — Free Factory stock is on hand minus pending issue. Reserved quantities are shown but not deducted.</p>
+</aside>
+</main></body></html>
